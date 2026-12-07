@@ -2,19 +2,18 @@ package com.github.eirslett.maven.plugins.frontend.lib;
 
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.LinkedList;
 import java.util.List;
 
 class ArgumentsParser {
 
-    private final List<String> additionalArguments;
+    private final List<String> baseArguments;
 
     ArgumentsParser() {
         this(Collections.<String>emptyList());
     }
 
-    ArgumentsParser(List<String> additionalArguments) {
-        this.additionalArguments = additionalArguments;
+    ArgumentsParser(List<String> baseArguments) {
+        this.baseArguments = baseArguments;
     }
 
     /**
@@ -38,7 +37,7 @@ class ArgumentsParser {
             return Collections.emptyList();
         }
 
-        final List<String> arguments = new LinkedList<>();
+        final List<String> arguments = new ArrayList<>();
         final StringBuilder argumentBuilder = new StringBuilder();
         Character quote = null;
 
@@ -64,9 +63,11 @@ class ArgumentsParser {
 
         addArgument(argumentBuilder, arguments);
 
-        for (String argument : this.additionalArguments) {
+        // prepend the arguments in order
+        int idx = 0;
+        for (String argument : this.baseArguments) {
             if (!arguments.contains(argument)) {
-                arguments.add(argument);
+                arguments.add(idx++, argument);
             }
         }
 
