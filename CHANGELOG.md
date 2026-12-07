@@ -4,6 +4,14 @@ Last public release: [![Maven Central](https://maven-badges.herokuapp.com/maven-
 
 ## Changelog
 
+### 2.0.3 (upcoming)
+
+* Fix passing proxy arguments to yarn
+
+### 2.0.2
+
+* unknown was not populated
+
 ### 2.0.1
 
 * Use pnpm .mjs file if it exists to support 11+ ([#1224](https://github.com/eirslett/frontend-maven-plugin/issues/1224))
